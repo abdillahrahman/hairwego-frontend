@@ -16,12 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.ahmetocak.shoppingapp.presentation.designsystem.components.AuthEnterEmailOtf
 import com.ahmetocak.shoppingapp.presentation.designsystem.components.AuthEnterPasswordOtf
+import com.ahmetocak.shoppingapp.presentation.designsystem.theme.HairwegoAppTheme
 import com.app.hairwego.ViewModelFactory
 import com.app.hairwego.ui.components.AuthBackgroundLogin
 import com.app.hairwego.ui.components.HairWeGoScaffold
@@ -209,6 +211,28 @@ private fun LoginScreenContent(
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewLoginScreenContent() {
+    LoginScreenContent(
+        modifier = Modifier,
+        emailValue = "",
+        passwordValue = "",
+        onEmailValueChange = {},
+        onPasswordValueChange = {},
+        emailFieldError = false,
+        emailFieldLabel = "Email",
+        emailErrorText = "",
+        passwordFieldError = false,
+        passwordFieldLabel = "Password",
+        passwordErrorText = "",
+        onLoginClicked = {},
+        onRegisterClick = {},
+        uiState = LoginUiState(),
+        onGuestLoginClick = {}
+    )
 }
 
 

@@ -1,5 +1,7 @@
 package com.app.hairwego.data.remote.retrofit
 
+import com.app.hairwego.data.model.AiRecommendRequest
+import com.app.hairwego.data.model.AiRecommendResponse
 import com.app.hairwego.data.model.DeleteHistoryResponse
 import com.app.hairwego.data.model.HistoryResponse
 import com.app.hairwego.data.model.LoginRequest
@@ -57,5 +59,10 @@ interface ApiService {
 
     @DELETE("/api/history/{id}")
     suspend fun deleteHistory(@Path("id") id: String): Response<DeleteHistoryResponse>
+
+    @POST("/api/recommend-ai")
+    suspend fun getAiRecommendation(
+        @Body request: AiRecommendRequest
+    ): Response<AiRecommendResponse>
 
 }
